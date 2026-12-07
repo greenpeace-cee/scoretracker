@@ -57,7 +57,7 @@ function scoretracker_civicrm_merge($type, &$data, $mainId = NULL, $otherId = NU
   }
   $data = array_values($data);
   foreach ($data as $offset => $sql) {
-    if (strpos($sql, 'UPDATE civicrm_contact_score ') === 0) {
+    if (str_starts_with($sql, 'UPDATE civicrm_contact_score ')) {
       $delete = sprintf(
         'DELETE other FROM civicrm_contact_score other
         INNER JOIN civicrm_contact_score main
