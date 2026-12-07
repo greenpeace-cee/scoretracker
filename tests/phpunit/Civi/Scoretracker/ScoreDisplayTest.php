@@ -15,12 +15,6 @@ use Civi\Scoretracker\Test\ScoretrackerTestCase;
  */
 class ScoreDisplayTest extends ScoretrackerTestCase {
 
-  public function setUp(): void {
-    parent::setUp();
-    // The rewrites strip the currency symbol from Money-formatted scores.
-    \Civi::settings()->set('defaultCurrency', 'EUR');
-  }
-
   public function testCurrentScores(): void {
     $this->createScoringModel('churn', 'Churn');
     $this->createScoringModel('upgrade', 'Upgrade');

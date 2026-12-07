@@ -88,7 +88,7 @@ return [
               'dataType' => 'Money',
               'label' => E::ts('Score'),
               'sortable' => TRUE,
-              'rewrite' => "{if \"[Contact_ContactScoreHistory_contact_id_01.model_score]\" == \"\"}Unknown{else}{\"[Contact_ContactScoreHistory_contact_id_01.model_score]\"|replace:'€':''}{/if}",
+              'rewrite' => "{if \$Contact_ContactScoreHistory_contact_id_01.model_score === null}Unknown{else}{\$Contact_ContactScoreHistory_contact_id_01.model_score|round:2|string_format:'%.2f'}{/if}",
             ],
             [
               'type' => 'field',
@@ -96,7 +96,7 @@ return [
               'dataType' => 'Money',
               'label' => E::ts('Confidence Interval (CI)'),
               'sortable' => TRUE,
-              'rewrite' => "{if \"[Contact_ContactScoreHistory_contact_id_01.confidence_interval_lower]\" == \"\"}Unknown{else}{\"[Contact_ContactScoreHistory_contact_id_01.confidence_interval_lower]\"|replace:'€':''}-{\"[Contact_ContactScoreHistory_contact_id_01.confidence_interval_upper]\"|replace:'€':''}{/if}",
+              'rewrite' => "{if \$Contact_ContactScoreHistory_contact_id_01.confidence_interval_lower === null}Unknown{else}{\$Contact_ContactScoreHistory_contact_id_01.confidence_interval_lower|round:2|string_format:'%.2f'}-{\$Contact_ContactScoreHistory_contact_id_01.confidence_interval_upper|round:2|string_format:'%.2f'}{/if}",
             ],
             [
               'type' => 'field',
