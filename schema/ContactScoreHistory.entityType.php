@@ -44,11 +44,11 @@ return [
       ],
     ],
     'scored_at' => [
-      'title' => ts('Scored at'),
+      'title' => E::ts('Scored at'),
       'sql_type' => 'datetime',
       'required' => TRUE,
       'input_type' => 'Select Date',
-      'description' => ts('Score calculated at'),
+      'description' => E::ts('Score calculated at'),
     ],
     'model_score' => [
       'title' => E::ts('Model Score'),

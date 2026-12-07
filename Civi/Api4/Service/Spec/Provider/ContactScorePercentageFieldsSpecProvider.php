@@ -11,7 +11,7 @@ use CRM_Scoretracker_ExtensionUtil as E;
  * @service
  * @internal
  */
-class ContactScorePercentageFieldsSpecProvider implements Generic\SpecProviderInterface {
+class ContactScorePercentageFieldsSpecProvider extends \Civi\Core\Service\AutoService implements Generic\SpecProviderInterface {
 
   /**
    * @inheritDoc
@@ -21,9 +21,10 @@ class ContactScorePercentageFieldsSpecProvider implements Generic\SpecProviderIn
     foreach ($percentageFields as $percentageField) {
       $field = new FieldSpec($percentageField . '_percentage', $spec->getEntity(), 'Integer');
       $originalField = $spec->getFieldByName($percentageField);
-      $field->setTitle(E::ts($originalField->getTitle() . ' Percentage'))
-        ->setLabel(E::ts($originalField->getTitle() . ' Percentage'))
-        ->setDescription(E::ts($originalField->getTitle() . ' converted to a percentage value'))
+      $title = E::ts('%1 Percentage', [1 => $originalField->getTitle()]);
+      $field->setTitle($title)
+        ->setLabel($title)
+        ->setDescription(E::ts('%1 converted to a percentage value', [1 => $originalField->getTitle()]))
         ->setColumnName($percentageField)
         ->setInputType('Number')
         ->setSqlRenderer([__CLASS__, 'renderSqlForPercentageField']);
