@@ -78,14 +78,12 @@ return [
             [
               'type' => 'field',
               'key' => 'Contact_ContactScoreHistory_contact_id_01.scoring_model_id:label',
-              'dataType' => 'Integer',
               'label' => E::ts('Scoring Model'),
               'sortable' => TRUE,
             ],
             [
               'type' => 'field',
               'key' => 'Contact_ContactScoreHistory_contact_id_01.model_score',
-              'dataType' => 'Money',
               'label' => E::ts('Score'),
               'sortable' => TRUE,
               'rewrite' => "{if \$Contact_ContactScoreHistory_contact_id_01.model_score === null}Unknown{else}{\$Contact_ContactScoreHistory_contact_id_01.model_score|round:2|string_format:'%.2f'}{/if}",
@@ -93,7 +91,6 @@ return [
             [
               'type' => 'field',
               'key' => 'Contact_ContactScoreHistory_contact_id_01.confidence_interval_lower',
-              'dataType' => 'Money',
               'label' => E::ts('Confidence Interval (CI)'),
               'sortable' => TRUE,
               'rewrite' => "{if \$Contact_ContactScoreHistory_contact_id_01.confidence_interval_lower === null}Unknown{else}{\$Contact_ContactScoreHistory_contact_id_01.confidence_interval_lower|round:2|string_format:'%.2f'}-{\$Contact_ContactScoreHistory_contact_id_01.confidence_interval_upper|round:2|string_format:'%.2f'}{/if}",
@@ -101,14 +98,12 @@ return [
             [
               'type' => 'field',
               'key' => 'Contact_ContactScoreHistory_contact_id_01.model_rank',
-              'dataType' => 'Integer',
               'label' => E::ts('Rank'),
               'sortable' => TRUE,
             ],
             [
               'type' => 'field',
               'key' => 'Contact_ContactScoreHistory_contact_id_01.scored_at',
-              'dataType' => 'Timestamp',
               'label' => E::ts('Scored at'),
               'sortable' => TRUE,
             ],
