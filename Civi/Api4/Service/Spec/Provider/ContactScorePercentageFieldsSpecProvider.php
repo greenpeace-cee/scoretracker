@@ -11,7 +11,7 @@ use CRM_Scoretracker_ExtensionUtil as E;
  * @service
  * @internal
  */
-class ContactScorePercentageFieldsSpecProvider implements Generic\SpecProviderInterface {
+class ContactScorePercentageFieldsSpecProvider extends \Civi\Core\Service\AutoService implements Generic\SpecProviderInterface {
 
   /**
    * @inheritDoc
