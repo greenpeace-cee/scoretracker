@@ -14,7 +14,8 @@
   "server_route": "",
   "is_public": false,
   "permission": [
-    "access CiviCRM"
+    "access CiviCRM",
+    "access contact scores"
   ],
   "permission_operator": "AND",
   "redirect": null,

@@ -32,6 +32,18 @@ function scoretracker_civicrm_enable(): void {
 }
 
 /**
+ * Implements hook_civicrm_permission().
+ *
+ * @link https://docs.civicrm.org/dev/en/latest/hooks/hook_civicrm_permission
+ */
+function scoretracker_civicrm_permission(array &$permissions): void {
+  $permissions['access contact scores'] = [
+    'label' => E::ts('Access Contact Scores'),
+    'description' => E::ts('View contact scores and their history'),
+  ];
+}
+
+/**
  * Implements hook_civicrm_merge().
  *
  * The kept contact's current scores win. Before core moves the other
